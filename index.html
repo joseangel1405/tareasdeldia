@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>José · Mi día</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0a0a0f;
+  --s1:#111118;
+  --s2:#1a1a24;
+  --s3:#22222f;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.13);
+  --text:#f2f0fb;
+  --t2:#9896b0;
+  --t3:#4a4860;
+  --acc:#e040a0;
+  --acc2:#9b5de5;
+  --acc3:#00c6b8;
+  --acc4:#ffbe0b;
+  --acc5:#ff6b35;
+  --rad:12px;
+  --radlg:18px;
+}
+html,body{min-height:100%;min-height:100dvh;background:var(--bg);color:var(--text);font-family:'Figtree',sans-serif;font-size:15px;line-height:1.5;overflow-x:hidden}
+
+/* ── top header ── */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:var(--s1);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px 10px;
+  display:flex;align-items:center;gap:10px;
+}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc2),var(--acc));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:15px;height:15px}
+.header-title{font-size:15px;font-weight:700;color:var(--text)}
+.header-sub{font-size:11px;color:var(--t2)}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.xp-chip{font-size:11px;font-family:'DM Mono',monospace;padding:4px 10px;border-radius:20px;background:rgba(155,93,229,0.12);color:var(--acc2);border:1px solid rgba(155,93,229,0.25);white-space:nowrap}
+
+/* ── player bar ── */
+.player-bar{
+  margin:12px 16px 0;
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:var(--radlg);
+  padding:12px 14px;
+}
+.pb-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.avatar-ring{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--acc2),var(--acc));padding:2px;flex-shrink:0}
+.avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.pb-info{flex:1;min-width:0}
+.pb-name{font-size:14px;font-weight:700;color:var(--text)}
+.pb-level{font-size:10px;font-family:'DM Mono',monospace;color:var(--acc2)}
+.pb-stats{display:flex;gap:0;border-top:1px solid var(--border);padding-top:8px;margin-bottom:8px}
+.pb-stat{flex:1;text-align:center}
+.pb-stat:not(:last-child){border-right:1px solid var(--border)}
+.psn{font-size:17px;font-weight:700;color:var(--text)}
+.psl{font-size:10px;color:var(--t2)}
+.xp-track{height:5px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden}
+.xp-fill{height:5px;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.xp-lbl{font-size:10px;font-family:'DM Mono',monospace;color:var(--t2);margin-top:4px;text-align:right}
+
+/* ── streak chip ── */
+.streak-chip{
+  margin:10px 16px 0;
+  display:flex;align-items:center;gap:9px;
+  background:rgba(255,190,11,0.07);border:1px solid rgba(255,190,11,0.2);
+  border-radius:var(--rad);padding:9px 14px;
+}
+.flame{width:22px;height:22px;background:var(--acc4);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.flame svg{width:11px;height:13px}
+.streak-n{font-size:13px;font-weight:700;color:var(--acc4)}
+.streak-s{font-size:11px;color:var(--t2)}
+
+/* ── phase tabs ── */
+.tabs-wrap{position:sticky;top:54px;z-index:90;background:var(--bg);padding:12px 0 0}
+.tabs{display:flex;gap:0;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 14px;border-radius:var(--rad);border:1px solid var(--border);background:var(--s1);cursor:pointer;transition:background .15s,border-color .15s;margin-right:6px}
+.tab.active{border-color:var(--border2);background:var(--s2)}
+.tab-dot{width:8px;height:8px;border-radius:50%}
+.tab-lbl{font-size:11px;font-weight:600;color:var(--t2);white-space:nowrap}
+.tab.active .tab-lbl{color:var(--text)}
+.tab-cnt{font-size:10px;font-family:'DM Mono',monospace;color:var(--t3)}
+.tab.active .tab-cnt{color:var(--t2)}
+
+/* ── scroll body ── */
+.body{padding:12px 16px 100px;display:flex;flex-direction:column;gap:16px}
+
+/* ── phase section ── */
+.phase-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.phase-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;border:1px solid;font-size:12px;font-weight:600}
+.phase-time{font-size:11px;font-family:'DM Mono',monospace;color:var(--t2)}
+.phase-xp{font-size:11px;font-family:'DM Mono',monospace;margin-left:auto}
+
+/* ── task card ── */
+.task-list{display:flex;flex-direction:column;gap:6px}
+.task-card{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 14px;
+  background:var(--s1);border:1px solid var(--border);border-radius:var(--rad);
+  cursor:pointer;position:relative;
+  transition:border-color .15s,background .15s;
+  user-select:none;
+  -webkit-user-select:none;
+  min-height:52px;
+}
+.task-card:active{background:var(--s2);transform:scale(0.99)}
+.task-card.done{opacity:.5}
+.task-card.done .tname{text-decoration:line-through;color:var(--t2)}
+.task-card.flash{animation:flash .4s ease}
+@keyframes flash{0%{border-color:var(--acc)}100%{border-color:var(--border)}}
+.cbox{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+.task-card.done .cbox{border-color:transparent}
+.ccheck{display:none;width:12px;height:10px}
+.task-card.done .ccheck{display:block}
+.tname{font-size:14px;color:var(--text);flex:1;line-height:1.3}
+.tag-row{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.day-tag{font-size:10px;font-family:'DM Mono',monospace;padding:2px 7px;border-radius:20px;background:rgba(0,198,184,0.1);color:var(--acc3);border:1px solid rgba(0,198,184,0.2)}
+.xp-tag{font-size:10px;font-family:'DM Mono',monospace;font-weight:500;padding:2px 8px;border-radius:20px}
+
+/* xp pop */
+.xp-pop{position:absolute;right:12px;top:2px;font-size:13px;font-weight:700;font-family:'DM Mono',monospace;pointer-events:none;animation:floatup .9s ease forwards}
+@keyframes floatup{0%{opacity:1;transform:translateY(0) scale(1)}60%{opacity:1;transform:translateY(-20px) scale(1.2)}100%{opacity:0;transform:translateY(-36px) scale(.9)}}
+
+.empty{font-size:13px;color:var(--t3);padding:10px 14px;font-style:italic}
+
+/* ── bottom add bar ── */
+.add-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:var(--s1);border-top:1px solid var(--border);
+  padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  display:flex;gap:8px;align-items:center;
+}
+.add-bar input{
+  flex:1;background:var(--s2);border:1px solid var(--border2);border-radius:10px;
+  color:var(--text);font-family:'Figtree',sans-serif;font-size:14px;
+  padding:10px 14px;outline:none;
+}
+.add-bar input::placeholder{color:var(--t3)}
+.add-bar select{
+  background:var(--s2);border:1px solid var(--border);border-radius:10px;
+  color:var(--t2);font-family:'Figtree',sans-serif;font-size:13px;padding:9px 8px;
+  display:none;
+}
+.add-bar.open select{display:block}
+.add-btn-icon{
+  width:42px;height:42px;border-radius:11px;
+  background:linear-gradient(135deg,var(--acc2),var(--acc));
+  border:none;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;transition:opacity .12s;
+}
+.add-btn-icon:active{opacity:.8}
+.add-btn-icon svg{width:18px;height:18px}
+
+/* ── toast ── */
+.toast{
+  position:fixed;top:70px;left:50%;transform:translateX(-50%);
+  background:var(--s2);border:1px solid var(--acc2);color:var(--acc2);
+  font-family:'DM Mono',monospace;font-size:12px;padding:8px 18px;
+  border-radius:var(--rad);z-index:999;pointer-events:none;white-space:nowrap;
+  animation:tin .3s ease,tout .4s ease 1.7s forwards
+}
+@keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes tout{from{opacity:1}to{opacity:0}}
+
+/* ── log ── */
+.log-entry{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.log-time{font-family:'DM Mono',monospace;color:var(--t3);flex-shrink:0;min-width:44px}
+.log-msg{color:var(--t2)}
+
+/* school note */
+.school-note{font-size:12px;color:var(--acc3);background:rgba(0,198,184,0.06);border:1px solid rgba(0,198,184,0.15);border-radius:var(--rad);padding:9px 14px}
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div class="header">
+  <div class="logo-mark">
+    <svg viewBox="0 0 14 14" fill="none"><path d="M7 1L8.8 5.2L13 5.6L9.9 8.4L10.8 12.6L7 10.4L3.2 12.6L4.1 8.4L1 5.6L5.2 5.2L7 1Z" fill="white"/></svg>
+  </div>
+  <div><div class="header-title">Mi día</div><div class="header-sub">Sistema de misiones</div></div>
+  <div class="header-right">
+    <div class="xp-chip" id="hdr-xp">0 XP</div>
+  </div>
+</div>
+
+<!-- ── Player bar ── -->
+<div class="player-bar">
+  <div class="pb-top">
+    <div class="avatar-ring"><div class="avatar-inner">🧑</div></div>
+    <div class="pb-info">
+      <div class="pb-name">José</div>
+      <div class="pb-level" id="pb-level">Nivel 1 · Aprendiz</div>
+    </div>
+    <div class="flame"><svg viewBox="0 0 11 13" fill="none"><path d="M6.5 1C6.5 1 8.5 3.5 7 6C8.5 5 9.5 3.5 9 2C10.5 3.5 11 6.5 9.5 9C8.5 11 6 12 5 12C2.5 12 0.5 10 0.5 7.5C0.5 5.5 2 4 3 3.5C2.5 5 3.5 6 4.5 6.5C4 4.5 5 2 6.5 1Z" fill="white"/></svg></div>
+  </div>
+  <div class="pb-stats">
+    <div class="pb-stat"><div class="psn" id="s-done">0</div><div class="psl">Hechas</div></div>
+    <div class="pb-stat"><div class="psn" id="s-xp">0</div><div class="psl">XP</div></div>
+    <div class="pb-stat"><div class="psn" id="s-pct">0%</div><div class="psl">Hoy</div></div>
+    <div class="pb-stat"><div class="psn" id="s-streak">0</div><div class="psl">Racha</div></div>
+  </div>
+  <div class="xp-track"><div class="xp-fill" id="xp-bar" style="width:0%"></div></div>
+  <div class="xp-lbl" id="xp-lbl">0 / 100 XP</div>
+</div>
+
+<!-- ── Phase tabs ── -->
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-phase="manana">
+      <div class="tab-dot" style="background:#ff6b35"></div>
+      <div class="tab-lbl">Mañana</div>
+      <div class="tab-cnt" id="cnt-manana">0/0</div>
+    </div>
+    <div class="tab" data-phase="media">
+      <div class="tab-dot" style="background:#e040a0"></div>
+      <div class="tab-lbl">Media</div>
+      <div class="tab-cnt" id="cnt-media">0/0</div>
+    </div>
+    <div class="tab" data-phase="medio">
+      <div class="tab-dot" style="background:#9b5de5"></div>
+      <div class="tab-lbl">Mediodía</div>
+      <div class="tab-cnt" id="cnt-medio">0/0</div>
+    </div>
+    <div class="tab" data-phase="tarde">
+      <div class="tab-dot" style="background:#00c6b8"></div>
+      <div class="tab-lbl">Tarde</div>
+      <div class="tab-cnt" id="cnt-tarde">0/0</div>
+    </div>
+    <div class="tab" data-phase="noche">
+      <div class="tab-dot" style="background:#ffbe0b"></div>
+      <div class="tab-lbl">Noche</div>
+      <div class="tab-cnt" id="cnt-noche">0/0</div>
+    </div>
+    <div class="tab" data-phase="todas">
+      <div class="tab-dot" style="background:#9896b0"></div>
+      <div class="tab-lbl">Todas</div>
+      <div class="tab-cnt" id="cnt-todas">0/0</div>
+    </div>
+    <div class="tab" data-phase="log">
+      <div class="tab-dot" style="background:#4a4860"></div>
+      <div class="tab-lbl">Registro</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main body ── -->
+<div class="body" id="body"></div>
+
+<!-- ── Add bar (bottom fixed) ── -->
+<div class="add-bar" id="add-bar">
+  <input id="ni" placeholder="Nueva misión..." onkeydown="if(event.key==='Enter')addTask()"/>
+  <select id="np">
+    <option value="manana">Mañana (8–9)</option>
+    <option value="media">Media mañana</option>
+    <option value="medio">Mediodía</option>
+    <option value="tarde">Tarde</option>
+    <option value="noche">Noche</option>
+  </select>
+  <button class="add-btn-icon" onclick="tryAdd()">
+    <svg viewBox="0 0 18 18" fill="none"><path d="M9 2v14M2 9h14" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<script>
+const LEVELS=[
+  {name:'Aprendiz',xp:0},{name:'Estudiante',xp:120},{name:'Dedicado',xp:300},
+  {name:'Constante',xp:550},{name:'Experto',xp:900},{name:'Maestro',xp:1400}
+];
+const PHASES={
+  manana:{label:'Mañana',time:'8:00 – 9:00',color:'#ff6b35',bg:'rgba(255,107,53,0.1)',border:'rgba(255,107,53,0.25)'},
+  media: {label:'Media mañana',time:'9:00 – 12:00',color:'#e040a0',bg:'rgba(224,64,160,0.1)',border:'rgba(224,64,160,0.25)'},
+  medio: {label:'Mediodía',time:'12:00 – 13:00',color:'#9b5de5',bg:'rgba(155,93,229,0.1)',border:'rgba(155,93,229,0.25)'},
+  tarde: {label:'Tarde (L–J)',time:'13:00 – 19:00',color:'#00c6b8',bg:'rgba(0,198,184,0.1)',border:'rgba(0,198,184,0.25)'},
+  noche: {label:'Noche',time:'19:00 – 00:00',color:'#ffbe0b',bg:'rgba(255,190,11,0.1)',border:'rgba(255,190,11,0.25)'},
+};
+
+let nid=100,totalXP=0,totalDone=0,streak=0,view='manana',log=[];
+const DOW=new Date().getDay();
+const isSchoolDay=DOW>=1&&DOW<=4;
+
+let tasks=[
+  {id:1,phase:'manana',name:'Tender la cama',xp:10,done:false,school:false},
+  {id:2,phase:'manana',name:'Tomar un vaso de agua',xp:10,done:false,school:false},
+  {id:3,phase:'manana',name:'Sacar ropa sucia',xp:10,done:false,school:false},
+  {id:4,phase:'manana',name:'Desayunar',xp:15,done:false,school:false},
+  {id:5,phase:'media',name:'Regar las plantas',xp:10,done:false,school:false},
+  {id:6,phase:'media',name:'Darle de comer a los animales',xp:15,done:false,school:false},
+  {id:7,phase:'media',name:'Checar tareas de la prepa',xp:20,done:false,school:false},
+  {id:8,phase:'media',name:'Barrer y trapear',xp:20,done:false,school:false},
+  {id:9,phase:'media',name:'Sacar ropa de la lavadora y poner nueva carga',xp:15,done:false,school:false},
+  {id:10,phase:'medio',name:'Bañarme',xp:15,done:false,school:false},
+  {id:11,phase:'medio',name:'Comer',xp:15,done:false,school:false},
+  {id:12,phase:'medio',name:'Armar la mochila',xp:10,done:false,school:true},
+  {id:13,phase:'medio',name:'Ir a la prepa',xp:20,done:false,school:true},
+  {id:14,phase:'tarde',name:'Entrar a todas las clases',xp:30,done:false,school:true},
+  {id:15,phase:'tarde',name:'Entregar todos los trabajos del día',xp:30,done:false,school:true},
+  {id:16,phase:'tarde',name:'Comer algo ligero a las 4:30',xp:15,done:false,school:false},
+  {id:17,phase:'noche',name:'Regresar a casa',xp:10,done:false,school:false},
+  {id:18,phase:'noche',name:'Bañarme (noche)',xp:15,done:false,school:false},
+  {id:19,phase:'noche',name:'Cenar',xp:15,done:false,school:false},
+  {id:20,phase:'noche',name:'Tomar agua antes de dormir',xp:10,done:false,school:false},
+  {id:21,phase:'noche',name:'Poner alarma a las 8:00',xp:10,done:false,school:false},
+];
+
+function visible(phase){
+  let l=phase==='todas'?[...tasks]:tasks.filter(t=>t.phase===phase);
+  return l.filter(t=>!t.school||(t.school&&isSchoolDay));
+}
+function getLevel(xp){let l=0;for(let i=0;i<LEVELS.length;i++){if(xp>=LEVELS[i].xp)l=i;}return l;}
+function getLp(xp){
+  const l=getLevel(xp),c=LEVELS[l].xp,n=LEVELS[l+1]?LEVELS[l+1].xp:c+600;
+  return{l,name:LEVELS[l].name,pct:Math.round((xp-c)/(n-c)*100),cur:xp-c,max:n-c};
+}
+function toast(msg){
+  document.querySelectorAll('.toast').forEach(e=>e.remove());
+  const el=document.createElement('div');el.className='toast';el.textContent=msg;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),2300);
+}
+function logAdd(txt){const t=new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});log.unshift({t,txt});}
+function popXP(card,xp,color){
+  const p=document.createElement('div');p.className='xp-pop';p.textContent='+'+xp+' XP';
+  p.style.color=color||'#9b5de5';card.appendChild(p);setTimeout(()=>p.remove(),950);
+}
+
+function updateUI(){
+  const lp=getLp(totalXP);
+  document.getElementById('pb-level').textContent=`Nivel ${lp.l+1} · ${lp.name}`;
+  document.getElementById('xp-bar').style.width=lp.pct+'%';
+  document.getElementById('xp-lbl').textContent=`${lp.cur} / ${lp.max} XP`;
+  document.getElementById('hdr-xp').textContent=totalXP+' XP';
+  document.getElementById('s-done').textContent=totalDone;
+  document.getElementById('s-xp').textContent=totalXP;
+  document.getElementById('s-streak').textContent=streak;
+  const all=tasks.filter(t=>!t.school||(t.school&&isSchoolDay));
+  const pct=all.length?Math.round(all.filter(t=>t.done).length/all.length*100):0;
+  document.getElementById('s-pct').textContent=pct+'%';
+  ['manana','media','medio','tarde','noche'].forEach(ph=>{
+    const l=visible(ph);const el=document.getElementById('cnt-'+ph);
+    if(el)el.textContent=l.filter(t=>t.done).length+'/'+l.length;
+  });
+  const tall=tasks.filter(t=>!t.school||(t.school&&isSchoolDay));
+  const ec=document.getElementById('cnt-todas');
+  if(ec)ec.textContent=tall.filter(t=>t.done).length+'/'+tall.length;
+}
+
+function toggle(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  const card=document.getElementById('card-'+id);
+  const ph=PHASES[t.phase]||{color:'#9b5de5'};
+  if(!t.done){
+    const pL=getLevel(totalXP);
+    t.done=true;totalXP+=t.xp;totalDone++;
+    logAdd(`Completó: "${t.name}" (+${t.xp} XP)`);
+    if(card){popXP(card,t.xp,ph.color);card.classList.add('flash');}
+    if(getLevel(totalXP)>pL)toast(`¡Subiste a nivel ${getLevel(totalXP)+1}: ${LEVELS[getLevel(totalXP)].name}!`);
+    else toast(`+${t.xp} XP · ${t.name}`);
+  }else{
+    t.done=false;totalXP=Math.max(0,totalXP-t.xp);totalDone=Math.max(0,totalDone-1);
+    logAdd(`Desmarcó: "${t.name}"`);
+  }
+  updateUI();render();
+}
+
+function tryAdd(){
+  const inp=document.getElementById('ni');
+  if(inp.value.trim()){addTask();}
+  else{
+    const bar=document.getElementById('add-bar');
+    bar.classList.toggle('open');
+    inp.focus();
+  }
+}
+function addTask(){
+  const inp=document.getElementById('ni'),sel=document.getElementById('np');
+  if(!inp||!inp.value.trim())return;
+  tasks.push({id:nid++,phase:sel.value,name:inp.value.trim(),xp:15,done:false,school:false});
+  logAdd(`Nueva misión: "${inp.value.trim()}"`);
+  inp.value='';document.getElementById('add-bar').classList.remove('open');
+  updateUI();render();
+}
+
+function taskHtml(t){
+  const ph=PHASES[t.phase]||{color:'#9896b0'};
+  const schoolMark=t.school?`<span class="day-tag">L–J</span>`:'';
+  const xpMark=t.done
+    ?`<span class="xp-tag" style="background:rgba(29,158,117,0.1);color:#1d9e75;border:1px solid rgba(29,158,117,0.2)">✓</span>`
+    :`<span class="xp-tag" style="background:rgba(255,255,255,0.04);color:${ph.color};border:1px solid ${ph.color}44">+${t.xp}XP</span>`;
+  const cboxStyle=t.done?`background:${ph.color};border-color:${ph.color}`:'';
+  return`<div class="task-card${t.done?' done':''}" id="card-${t.id}" onclick="toggle(${t.id})">
+    <div class="cbox" style="${cboxStyle}">
+      <svg class="ccheck" viewBox="0 0 12 10" fill="none"><path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <span class="tname">${t.name}</span>
+    <div class="tag-row">${schoolMark}${xpMark}</div>
+  </div>`;
+}
+
+function phaseBlock(phaseKey){
+  const ph=PHASES[phaseKey];
+  const list=visible(phaseKey);
+  const pending=list.filter(t=>!t.done);
+  const done=list.filter(t=>t.done);
+  const earned=list.reduce((a,t)=>a+(t.done?t.xp:0),0);
+  const max=list.reduce((a,t)=>a+t.xp,0);
+  return`<div>
+    <div class="phase-head">
+      <span class="phase-badge" style="background:${ph.bg};border-color:${ph.border};color:${ph.color}">
+        <span style="width:7px;height:7px;border-radius:50%;background:${ph.color};display:inline-block"></span>
+        ${ph.label}
+      </span>
+      <span class="phase-time">${ph.time}</span>
+      <span class="phase-xp" style="color:${ph.color}">${earned}/${max}xp</span>
+    </div>
+    <div class="task-list">
+      ${pending.length?pending.map(taskHtml).join(''):'<div class="empty">Fase completada ✓</div>'}
+      ${done.length?`<div style="margin-top:4px;opacity:.55">${done.map(taskHtml).join('')}</div>`:''}
+    </div>
+  </div>`;
+}
+
+function render(){
+  const body=document.getElementById('body');
+  if(view==='log'){
+    body.innerHTML=`<div>${log.length
+      ?log.map(l=>`<div class="log-entry"><span class="log-time">${l.t}</span><span class="log-msg">${l.txt}</span></div>`).join('')
+      :'<div class="empty">Sin actividad todavía.</div>'
+    }</div>`;
+    return;
+  }
+  const schoolNote=!isSchoolDay?`<div class="school-note">Hoy no hay clases — tareas de prepa ocultas</div>`:'';
+  let content=view==='todas'
+    ?Object.keys(PHASES).map(k=>phaseBlock(k)).join('')
+    :phaseBlock(view);
+  body.innerHTML=schoolNote+content;
+}
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    view=tab.dataset.phase;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    render();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+updateUI();render();
+</script>
+</body>
+</html>
